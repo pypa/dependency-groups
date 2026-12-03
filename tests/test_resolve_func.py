@@ -100,10 +100,10 @@ def test_cyclic_include() -> None:
 
 
 def test_cyclic_include_many_steps() -> None:
-    groups: Groups = {}
-    for i in range(100):
-        groups[f"group{i}"] = [{"include-group": f"group{i + 1}"}]
-    groups["group100"] = [{"include-group": "group0"}]
+    groups: Groups = {
+        **{f"group{i}": [{"include-group": f"group{i + 1}"}] for i in range(100)},
+        "group100": [{"include-group": "group0"}],
+    }
     with pytest.raises(
         ValueError,
         match="Cyclic dependency group include while resolving group0:",
