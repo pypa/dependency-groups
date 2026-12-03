@@ -4,6 +4,8 @@ CHANGELOG
 Unreleased
 ----------
 
+- Remove support for Python 3.9
+
 1.3.2
 -----
 
