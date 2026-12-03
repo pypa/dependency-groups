@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc", "packaging.requirements", "re"}
+
 import dataclasses
 import re
 from collections.abc import Mapping, Sequence

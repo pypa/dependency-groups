@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "subprocess",
+    f"{__spec__.parent}._argparse_compat",
+    f"{__spec__.parent}._implementation",
+    f"{__spec__.parent}._toml_compat",
+}
+
 import subprocess
 import sys
 
