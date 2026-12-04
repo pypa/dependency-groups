@@ -40,3 +40,9 @@ repos:
       - id: check-sdist
         args: [--inject-junk]
         additional_dependencies: ["flit-core"]
+  - repo: https://github.com/henryiii/flake8-lazy
+    rev: v0.11.0
+    hooks:
+      - id: flake8-lazy
+        args: [--apply=set]
+        files: ^src/

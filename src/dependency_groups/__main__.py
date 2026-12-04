@@ -1,10 +1,16 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "dependency_groups._argparse_compat",
+    "dependency_groups._implementation",
+    "dependency_groups._toml_compat",
+}
+
 import sys
 
-from ._argparse_compat import ArgumentParser
-from ._implementation import resolve
-from ._toml_compat import tomllib
+from dependency_groups._argparse_compat import ArgumentParser
+from dependency_groups._implementation import resolve
+from dependency_groups._toml_compat import tomllib
 
 
 def main(*, argv: list[str] | None = None) -> None:

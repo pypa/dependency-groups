@@ -1,11 +1,18 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "dependency_groups._argparse_compat",
+    "dependency_groups._implementation",
+    "dependency_groups._toml_compat",
+    "subprocess",
+}
+
 import subprocess
 import sys
 
-from ._argparse_compat import ArgumentParser
-from ._implementation import DependencyGroupResolver
-from ._toml_compat import tomllib
+from dependency_groups._argparse_compat import ArgumentParser
+from dependency_groups._implementation import DependencyGroupResolver
+from dependency_groups._toml_compat import tomllib
 
 
 def _invoke_pip(deps: list[str]) -> None:
