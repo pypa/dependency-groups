@@ -5,6 +5,9 @@ Unreleased
 ----------
 
 - Remove support for Python 3.9
+- Fix the error message for an include cycle of three or more groups, which
+  named only two groups and reported an include that does not exist. It now
+  lists every include in the cycle.
 
 1.3.2
 -----

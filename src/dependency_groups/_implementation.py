@@ -53,7 +53,14 @@ class CyclicDependencyError(ValueError):
     An error representing the detection of a cycle.
     """
 
-    def __init__(self, requested_group: str, group: str, include_group: str) -> None:
+    def __init__(
+        self,
+        requested_group: str,
+        group: str,
+        include_group: str,
+        *,
+        cycle: Sequence[str] | None = None,
+    ) -> None:
         self.requested_group = requested_group
         self.group = group
         self.include_group = include_group
@@ -61,7 +68,12 @@ class CyclicDependencyError(ValueError):
         if include_group == group:
             reason = f"{group} includes itself"
         else:
-            reason = f"{include_group} -> {group}, {group} -> {include_group}"
+            if cycle is None:
+                cycle = (include_group, group)
+            reason = ", ".join(
+                f"{a} -> {b}"
+                for a, b in zip(cycle, (*cycle[1:], cycle[0]), strict=True)
+            )
         super().__init__(
             "Cyclic dependency group include while resolving "
             f"{requested_group}: {reason}"
@@ -194,14 +206,15 @@ class DependencyGroupResolver:
                 resolved_group.append(item)
             elif isinstance(item, DependencyGroupInclude):
                 include_group = _normalize_name(item.include_group)
-                if include_group in self._include_graph_ancestors.get(group, ()):
+                path = (*self._include_graph_ancestors.get(group, ()), group)
+                if include_group in path[:-1]:
                     raise CyclicDependencyError(
-                        requested_group, group, item.include_group
+                        requested_group,
+                        group,
+                        item.include_group,
+                        cycle=path[path.index(include_group) :],
                     )
-                self._include_graph_ancestors[include_group] = (
-                    *self._include_graph_ancestors.get(group, ()),
-                    group,
-                )
+                self._include_graph_ancestors[include_group] = path
                 resolved_group.extend(self._resolve(include_group, requested_group))
             else:  # unreachable
                 raise NotImplementedError(

@@ -111,6 +111,22 @@ def test_cyclic_include_many_steps() -> None:
         resolve(groups, "group0")
 
 
+def test_cyclic_include_three_groups_reports_each_include() -> None:
+    groups: Groups = {
+        "group1": [{"include-group": "group2"}],
+        "group2": [{"include-group": "group3"}],
+        "group3": [{"include-group": "group1"}],
+    }
+    with pytest.raises(
+        ValueError,
+        match=(
+            "Cyclic dependency group include while resolving group1: "
+            "group1 -> group2, group2 -> group3, group3 -> group1$"
+        ),
+    ):
+        resolve(groups, "group1")
+
+
 def test_cyclic_include_self() -> None:
     groups: Groups = {
         "group1": [
